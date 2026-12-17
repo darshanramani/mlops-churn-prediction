@@ -67,15 +67,20 @@ jobs:
       - name: Test container health
         run: |
           curl --fail \
-            --retry 10 \
-            --retry-connrefused \
-            --retry-delay 2 \
+            --retry 15 \
+            --retry-all-errors \
+            --retry-delay 3 \
+            --connect-timeout 5 \
+            --max-time 10 \
             http://127.0.0.1:8000/health
 
       # Step 9: Display logs
       - name: Display container logs
         if: always()
-        run: docker logs churn-container || true
+        run: |
+          docker ps -a
+          docker logs churn-container || true
+          docker inspect churn-container --format='{{json .State}}' || true
 
       # Step 10: Clean up
       - name: Stop and remove container
