@@ -11,7 +11,7 @@ from app.schemas import CustomerData, PredictionResponse
 app = FastAPI(
     title="Customer Churn Prediction API",
     description="ML model for predicting customer churn",
-    version="1.0.0"
+    version="1.1.0"
 )
 
 
@@ -33,7 +33,7 @@ def home():
 
     return {
         "message": "Customer Churn Prediction API",
-        "version": "1.0.0"
+        "version": "1.1.0"
     }
 
 
